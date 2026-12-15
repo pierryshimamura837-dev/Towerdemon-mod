@@ -1,26 +1,27 @@
-# Towerdemon keybinds advanceds
+# AKATSUKI CLIENT
 
-Mod client-side para Minecraft Java Edition **1.21.11**, Fabric e Java 21.
+Cliente/mod client-side para Minecraft Java 1.21.11, Fabric e Java 21.
 
-## Compilação
+> **Estado:** reconstrução em andamento. Esta branch é a base de migração; ainda não representa um JAR completo ou testado. Não instale como versão final.
 
-O GitHub Actions compila o projeto a cada push na branch `main` e também pode ser iniciado manualmente em **Actions → Build Towerdemon mod → Run workflow**. Quando a compilação terminar com sucesso, baixe o artefato `Towerdemon-keybinds-advanceds-1.21.11` na execução.
+## Direção do projeto
+- Interface vermelha e preta, com páginas de HUD, configurações, cosméticos, loja, inventário e comandos.
+- Persistência local de preferências e keybinds, independente de troca de servidor ou reinício do jogo.
+- Cosméticos 3D equipáveis (coroa, chifres, máscaras, auréolas, acessórios e olhos estilizados), com prévia e compatibilidade entre peças.
+- Shields cosméticos do Minecraft com texturas animadas importadas pelo usuário: converter GIF em quadros de textura e metadados de animação; não carregar GIF diretamente como textura.
+- Loja com preços baixos em AKTSK Coins, compras permanentes e inventário sincronizado pelo backend.
+- Recompensa de 1 AKTSK Coin por 30 minutos elegíveis, validada no servidor para impedir manipulação do relógio local.
+- Ferramentas administrativas com autorização validada no backend e trilha de auditoria.
+- Integração Supabase para perfis, saldo, compras, inventário e permissões.
 
-## O que já está no código
+## Desenvolvimento e compilação
+Requer JDK 21, Minecraft 1.21.11, Fabric Loader e Fabric API compatíveis. Execute ./gradlew build (ou gradlew.bat build no Windows). O JAR de saída fica em build/libs/.
 
-- Menu client-side aberto pela tecla **M**, reconfigurável em Opções → Controles.
-- Editor de atalhos para selecionar uma tecla e um slot da hotbar (1–9).
-- Ação opcional em um segundo slot, com intervalo em segundos.
-- Opção para retornar ao slot anterior após um tempo.
-- Detecção de teclas duplicadas entre as próprias configurações do mod.
-- Salvamento local em `.minecraft/config/towerdemon-keybinds-advanceds.json`.
-- Avisos iniciais exibidos uma única vez.
-- Páginas de termos e regras.
+## Segurança
+- Não coloque chaves secretas do Supabase, senhas ou tokens no código-fonte ou no JAR.
+- Use Supabase RLS e funções server-side para operações de moedas, compras, bans e permissões.
+- Nunca confie no nickname local como prova de identidade ou autorização.
+- Conta offline/pirata não oferece identidade forte; recursos de conta e economia precisam de autenticação real e regras claras do servidor.
 
-## Ainda em desenvolvimento
-
-A aba de cosméticos está apenas como aviso de desenvolvimento. Os modelos 3D (coroa, gorro, chifres, cão e dragão no ombro) e o visual de escudo com PNG/JPG/GIF ainda precisam da implementação de renderização e importação. Portanto, esta versão **não é a versão completa prometida** e não deve ser anunciada como contendo esses recursos.
-
-## Compatibilidade
-
-Requer Minecraft 1.21.11, Fabric Loader 0.20.1 ou superior, Fabric API e Java 21. Os atalhos apenas selecionam slots da hotbar; ainda assim, verifique as regras do servidor onde jogar.
+## Situação das funcionalidades
+A branch contém código legado de keybinds e protótipos locais de cosméticos. A loja, sincronização, economia, comandos administrativos, importador GIF e cosméticos finais ainda precisam ser implementados e testados. Consulte docs/IMPLEMENTATION_PLAN.md.
