@@ -61,6 +61,40 @@ public final class AkatsukiCommands {
                                 admin("coins_remove", body, "Moedas removidas.");
                                 return 1;
                             })))))
+                .then(literal("role")
+                    .then(literal("set").then(argument("player", StringArgumentType.word())
+                        .then(argument("role", StringArgumentType.word()).executes(context -> {
+                            JsonObject body = new JsonObject();
+                            body.addProperty("username", StringArgumentType.getString(context, "player"));
+                            body.addProperty("role", StringArgumentType.getString(context, "role"));
+                            admin("role_set", body, "Cargo atualizado.");
+                            return 1;
+                        }))))
+                    .then(literal("remove").then(argument("player", StringArgumentType.word()).executes(context -> {
+                        JsonObject body = new JsonObject();
+                        body.addProperty("username", StringArgumentType.getString(context, "player"));
+                        admin("role_remove", body, "Cargo removido.");
+                        return 1;
+                    }))))
+                .then(literal("tag")
+                    .then(literal("set").then(argument("player", StringArgumentType.word())
+                        .then(argument("tag", StringArgumentType.word())
+                            .then(argument("color", StringArgumentType.word()).executes(context -> {
+                                JsonObject body = new JsonObject();
+                                body.addProperty("username", StringArgumentType.getString(context, "player"));
+                                body.addProperty("tag", StringArgumentType.getString(context, "tag"));
+                                body.addProperty("color", StringArgumentType.getString(context, "color"));
+                                admin("tag_set", body, "Tag atualizada.");
+                                return 1;
+                            })))))
+                    .then(literal("remove").then(argument("player", StringArgumentType.word())
+                        .then(argument("tag", StringArgumentType.word()).executes(context -> {
+                            JsonObject body = new JsonObject();
+                            body.addProperty("username", StringArgumentType.getString(context, "player"));
+                            body.addProperty("tag", StringArgumentType.getString(context, "tag"));
+                            admin("tag_remove", body, "Tag removida.");
+                            return 1;
+                        })))))
                 .then(literal("ban").then(argument("player", StringArgumentType.word())
                     .then(argument("reason", StringArgumentType.greedyString())
                         .executes(context -> {
