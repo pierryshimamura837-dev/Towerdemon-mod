@@ -16,7 +16,8 @@ import java.util.Set;
 
 public final class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("towerdemon-keybinds-advanceds.json");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("akatsuki-client.json");
+    private static final Path LEGACY_FILE = FabricLoader.getInstance().getConfigDir().resolve("towerdemon-keybinds-advanceds.json");
     public static final List<KeybindEntry> KEYBINDS = new ArrayList<>();
     public static boolean noticesAccepted;
     public static String headCosmetic = "NONE";
@@ -25,8 +26,9 @@ public final class ModConfig {
     private ModConfig() {}
 
     public static synchronized void load() {
-        if (!Files.exists(FILE)) return;
-        try (Reader reader = Files.newBufferedReader(FILE)) {
+        Path source = Files.exists(FILE) ? FILE : LEGACY_FILE;
+        if (!Files.exists(source)) return;
+        try (Reader reader = Files.newBufferedReader(source)) {
             SaveData data = GSON.fromJson(reader, SaveData.class);
             if (data == null) return;
 
@@ -49,7 +51,7 @@ public final class ModConfig {
             headCosmetic = validHead(data.headCosmetic);
             shoulderCosmetic = validShoulder(data.shoulderCosmetic);
         } catch (Exception e) {
-            System.err.println("[Towerdemon] Não foi possível ler a configuração: " + e.getMessage());
+            System.err.println("[AKATSUKI CLIENT] Não foi possível ler a configuração: " + e.getMessage());
         }
     }
 
