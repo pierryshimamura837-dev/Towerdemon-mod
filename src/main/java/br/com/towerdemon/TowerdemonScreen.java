@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public final class TowerdemonScreen extends Screen {
-    private enum Page { WELCOME, UPDATE_NOTICE, HOME, KEYBINDS, EDITOR, DELETE_CONFIRM, CONFIG, TERMS, RULES, COSMETICS }
+    private enum Page { WELCOME, UPDATE_NOTICE, HOME, KEYBINDS, EDITOR, DELETE_CONFIRM, CONFIG, TERMS, RULES, COSMETICS, COMMANDS }
     private Page page;
     private KeybindEntry editing;
     private boolean waitingForKey;
@@ -43,8 +43,9 @@ public final class TowerdemonScreen extends Screen {
                 add("Keybinds", cx - 100, height / 2 - 40, 200, () -> go(Page.KEYBINDS));
                 add("Cosméticos locais", cx - 100, height / 2 - 10, 200, () -> go(Page.COSMETICS));
                 add("Conta / Loja AKTSK", cx - 100, height / 2 + 20, 200, () -> minecraft.setScreen(new AkatsukiPortalScreen()));
-                add("Configurações", cx - 100, height / 2 + 50, 200, () -> go(Page.CONFIG));
-                add("Fechar", cx - 100, height / 2 + 80, 200, this::onClose);
+                add("Comandos", cx - 100, height / 2 + 50, 200, () -> go(Page.COMMANDS));
+                add("Configurações", cx - 100, height / 2 + 80, 200, () -> go(Page.CONFIG));
+                add("Fechar", cx - 100, height / 2 + 110, 200, this::onClose);
             }
             case KEYBINDS -> {
                 add("＋ Criar Keybind", cx - 100, 42, 200, () -> startNew());
@@ -96,6 +97,7 @@ public final class TowerdemonScreen extends Screen {
                 add("Voltar", cx - 55, height - 35, 110, () -> go(Page.HOME));
             }
             case TERMS, RULES -> add("Fechar", cx - 55, height - 35, 110, () -> go(Page.CONFIG));
+            case COMMANDS -> add("Voltar", cx - 55, height - 35, 110, () -> go(Page.HOME));
         }
     }
 
@@ -176,6 +178,7 @@ public final class TowerdemonScreen extends Screen {
             case TERMS -> "Termos";
             case RULES -> "Regras";
             case COSMETICS -> "Cosméticos";
+            case COMMANDS -> "Comandos AKATSUKI";
         };
         g.drawCenteredString(font, subtitle, cx, 48, 0xFFFFFFFF);
         switch (page) {
@@ -217,6 +220,19 @@ public final class TowerdemonScreen extends Screen {
                 g.drawCenteredString(font, "Escolha seus acessórios 3D locais.", cx, height / 2 - 58, 0xFFDDDDDD);
                 g.drawCenteredString(font, "Somente você vê os acessórios do seu personagem.", cx, height / 2 + 34, 0xFFAAAAAA);
                 g.drawCenteredString(font, "As escolhas ficam salvas nas configurações.", cx, height / 2 + 48, 0xFFAAAAAA);
+            }
+            case COMMANDS -> {
+                String[] lines = {
+                    "/ak help - lista de comandos",
+                    "/ak conta - abrir conta, loja e inventário",
+                    "/ak coins set <jogador> <saldo> - Owner",
+                    "/ak coins add <jogador> <quantia> - Owner",
+                    "/ak coins remove <jogador> <quantia> - Owner",
+                    "/ak ban <jogador> <motivo> - Owner",
+                    "/ak unban <jogador> - Owner",
+                    "As permissões são verificadas no Supabase."
+                };
+                for (int i = 0; i < lines.length; i++) g.drawCenteredString(font, lines[i], cx, 78 + i * 20, 0xFFDDDDDD);
             }
             default -> {}
         }
