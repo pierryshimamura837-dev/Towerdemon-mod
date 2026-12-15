@@ -169,6 +169,7 @@ public final class AkatsukiPortalScreen extends Screen {
             if (result.has("purchases") && result.get("purchases").isJsonArray()) inventory = result.getAsJsonArray("purchases");
             else status = result.has("error") ? result.get("error").getAsString() : "Falha ao abrir inventário.";
             if (result.has("balance")) ModConfig.coinBalance = result.get("balance").getAsLong();
+            if (result.has("equipped") && result.get("equipped").isJsonArray()) AkatsukiCosmetics.sync(result.getAsJsonArray("equipped"));
             ModConfig.save();
             clearWidgets();
             init();
