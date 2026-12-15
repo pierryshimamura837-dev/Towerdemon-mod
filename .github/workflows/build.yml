@@ -15,16 +15,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Install Java 21 toolchain
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21,25'
+          java-version: '21'
+      - name: Install Java 25 runtime for Fabric Loom
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.8.0'
-      - name: Build mod (bytecode target Java 21)
-        run: gradle --no-daemon build
+      - name: Build mod (Java 21 bytecode)
+        run: gradle --no-daemon clean build
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
