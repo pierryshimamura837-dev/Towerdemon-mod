@@ -1,27 +1,35 @@
 # AKATSUKI CLIENT
 
-Cliente/mod client-side para Minecraft Java 1.21.11, Fabric e Java 21.
+Mod client-side para Minecraft Java 1.21.11, Fabric e Java 21.
 
-> **Estado:** reconstrução em andamento. Esta branch é a base de migração; ainda não representa um JAR completo ou testado. Não instale como versão final.
+## Estado real desta branch
+A compilação automatizada está passando e produz um JAR de desenvolvimento. Isso não significa que todas as funções planejadas estejam prontas.
 
-## Direção do projeto
-- Interface vermelha e preta, com páginas de HUD, configurações, cosméticos, loja, inventário e comandos.
-- Persistência local de preferências e keybinds, independente de troca de servidor ou reinício do jogo.
-- Cosméticos 3D equipáveis (coroa, chifres, máscaras, auréolas, acessórios e olhos estilizados), com prévia e compatibilidade entre peças.
-- Shields cosméticos do Minecraft com texturas animadas importadas pelo usuário: converter GIF em quadros de textura e metadados de animação; não carregar GIF diretamente como textura.
-- Loja com preços baixos em AKTSK Coins, compras permanentes e inventário sincronizado pelo backend.
-- Recompensa de 1 AKTSK Coin por 30 minutos elegíveis, validada no servidor para impedir manipulação do relógio local.
-- Ferramentas administrativas com autorização validada no backend e trilha de auditoria.
-- Integração Supabase para perfis, saldo, compras, inventário e permissões.
+### Implementado nesta base
+- Menu client-side com tema vermelho/preto.
+- Keybinds para troca de slots, com atraso opcional e retorno ao slot anterior.
+- Salvamento local das keybinds e dos cosméticos locais.
+- Migração automática do arquivo antigo `towerdemon-keybinds-advanceds.json` para `akatsuki-client.json`.
+- Cosméticos locais de cabeça/ombro desenhados com geometria 3D vanilla (protótipos, não os modelos profissionais finais).
+- Comandos client-side `/ak help` e `/ak cosmeticos`.
+- Backend Supabase com catálogo, consulta da conta, compra/equipamento, banimento e heartbeat de tempo de jogo.
 
-## Desenvolvimento e compilação
-Requer JDK 21, Minecraft 1.21.11, Fabric Loader e Fabric API compatíveis. Execute ./gradlew build (ou gradlew.bat build no Windows). O JAR de saída fica em build/libs/.
+### Ainda não pronto para teste final
+- Login/registro completo para jogadores e sessão persistente no mod.
+- Integração do catálogo/inventário/compra com a interface do Minecraft.
+- Comandos administrativos integrados à autenticação Owner/Admin.
+- Cosméticos 3D profissionais com modelos/skins finais e visibilidade multiplayer.
+- Importador de GIF para escudos e renderização animada no jogo.
+- Testes dentro do Minecraft em cliente real e servidor multiplayer.
+
+## Build
+O GitHub Actions executa `gradle --no-daemon clean build` e publica o JAR como artefato de desenvolvimento.
 
 ## Segurança
-- Não coloque chaves secretas do Supabase, senhas ou tokens no código-fonte ou no JAR.
-- Use Supabase RLS e funções server-side para operações de moedas, compras, bans e permissões.
-- Nunca confie no nickname local como prova de identidade ou autorização.
-- Conta offline/pirata não oferece identidade forte; recursos de conta e economia precisam de autenticação real e regras claras do servidor.
+Não confiar em nickname para conceder Owner/Admin. Ações administrativas devem ser autorizadas no servidor com sessão autenticada e papéis do banco. Nunca colocar chaves secretas do Supabase no JAR.
 
-## Situação das funcionalidades
-A branch contém código legado de keybinds e protótipos locais de cosméticos. A loja, sincronização, economia, comandos administrativos, importador GIF e cosméticos finais ainda precisam ser implementados e testados. Consulte docs/IMPLEMENTATION_PLAN.md.
+## Backend
+Projeto Supabase: `exekkbxjjadctzzarlfn`. As funções protegidas exigem JWT válido. O heartbeat registra períodos de atividade reportados pelo cliente; ele não consegue provar sozinho que o processo Minecraft está aberto.
+
+## Próximos passos
+Consultar `docs/IMPLEMENTATION_PLAN.md` e `COSMETIC_ASSETS.md`.
