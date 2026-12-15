@@ -39,3 +39,12 @@ As ações administrativas são autorizadas no Supabase. O nickname por si só n
 - A renderização atual é local; outros jogadores sem o mod não verão os cosméticos.
 - O importador de GIF e a aplicação individual de escudo animado ainda não foram implementados.
 - A build automatizada comprova compilação, não substitui o teste dentro do Minecraft.
+
+
+## Importar GIF do escudo
+1. No menu principal, abra **Escudo GIF**.
+2. Selecione um arquivo `.gif` com 2 a 40 quadros e até 20 MB.
+3. O mod cria o pacote `AKATSUKI-Shield-GIF` na pasta `resourcepacks`.
+4. Em Opções > Pacotes de recursos, ative o pacote e pressione `F3+T`.
+
+O importador gera quadros PNG animados a partir do GIF. Nesta primeira versão, o pacote substitui a textura-base dos escudos localmente (não é um cosmético individual por jogador e não é transmitido para outros jogadores). Escudos com estandarte ainda podem ter o padrão por cima da área central.
