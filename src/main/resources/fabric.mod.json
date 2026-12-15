@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "towerdemon_keybinds_advanceds",
+  "id": "akatsuki_client",
   "version": "${version}",
-  "name": "Towerdemon keybinds advanceds",
-  "description": "Menu client-side para configurar atalhos de troca de slot no Minecraft.",
+  "name": "AKATSUKI CLIENT",
+  "description": "Cliente Fabric do AKATSUKI CLIENT para Minecraft 1.21.11.",
   "authors": ["Towerdemon"],
   "license": "All-Rights-Reserved",
   "environment": "client",
