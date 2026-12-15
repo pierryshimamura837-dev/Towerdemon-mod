@@ -19,7 +19,7 @@ public final class TowerdemonScreen extends Screen {
     private String error = "";
 
     public TowerdemonScreen() {
-        super(Component.literal("Towerdemon keybinds advanceds"));
+        super(Component.literal("AKATSUKI CLIENT"));
         page = ModConfig.noticesAccepted ? Page.HOME : Page.WELCOME;
     }
 
@@ -156,14 +156,14 @@ public final class TowerdemonScreen extends Screen {
         return super.keyPressed(event);
     }
 
-    @Override public void onClose() { minecraft.setScreen(null); }
+    @Override public void onClose() { ModConfig.save(); minecraft.setScreen(null); }
 
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         renderBackground(g, mouseX, mouseY, delta);
         int cx = width / 2;
         g.fill(cx - 175, 18, cx + 175, height - 18, 0xE9101010);
         g.fill(cx - 175, 18, cx + 175, 21, 0xFFB51F2B);
-        g.drawCenteredString(font, "TOWERDEMON", cx, 30, 0xFFFF3344);
+        g.drawCenteredString(font, "AKATSUKI CLIENT", cx, 30, 0xFFFF3344);
         String subtitle = switch (page) {
             case WELCOME -> "Antes de começar";
             case UPDATE_NOTICE -> "Aviso de atualização";
@@ -196,12 +196,12 @@ public final class TowerdemonScreen extends Screen {
             }
             case DELETE_CONFIRM -> g.drawCenteredString(font, "Tem certeza que deseja excluir esta Keybind?", cx, height / 2 - 5, 0xFFFFFFFF);
             case CONFIG -> {
-                g.drawCenteredString(font, "Este mod foi feito por towerdemon:)", cx, 78, 0xFFFFFFFF);
+                g.drawCenteredString(font, "AKATSUKI CLIENT • desenvolvido por TowerDemon", cx, 78, 0xFFFFFFFF);
                 g.drawCenteredString(font, "O melhor Player PvP spearmace do Brasil foi pensado", cx, 94, 0xFFDDDDDD);
                 g.drawCenteredString(font, "em quem joga PvP e se atrapalha na hora das Keybind!!", cx, 108, 0xFFDDDDDD);
                 g.drawCenteredString(font, "Agora você consegue personalizar elas!!", cx, 122, 0xFFDDDDDD);
                 g.drawCenteredString(font, "Lembre-se este mod não é cheats ou macro.", cx, 136, 0xFFFF6670);
-                g.drawCenteredString(font, "TikTok/Discord: towerdemonisback  •  YouTube: em breve...", cx, 158, 0xFFAAAAAA);
+                g.drawCenteredString(font, "AKATSUKI CLIENT • Fabric 1.21.11", cx, 158, 0xFFAAAAAA);
                 g.drawCenteredString(font, "Termos e Regras", cx, height / 2 - 52, 0xFFFF6670);
             }
             case TERMS -> {
