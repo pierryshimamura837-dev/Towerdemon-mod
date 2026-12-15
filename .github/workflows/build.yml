@@ -2,7 +2,7 @@ name: Build AKATSUKI CLIENT
 
 on:
   push:
-    branches: [main]
+    branches: [main, akatsuki-client-rebuild]
   workflow_dispatch:
 
 permissions:
