@@ -22,6 +22,10 @@ public final class ModConfig {
     public static boolean noticesAccepted;
     public static String headCosmetic = "NONE";
     public static String shoulderCosmetic = "NONE";
+    public static String accountUsername = "";
+    public static String accessToken = "";
+    public static String refreshToken = "";
+    public static long coinBalance = 0;
 
     private ModConfig() {}
 
@@ -50,6 +54,10 @@ public final class ModConfig {
             noticesAccepted = data.noticesAccepted;
             headCosmetic = validHead(data.headCosmetic);
             shoulderCosmetic = validShoulder(data.shoulderCosmetic);
+            accountUsername = data.accountUsername == null ? "" : data.accountUsername;
+            accessToken = data.accessToken == null ? "" : data.accessToken;
+            refreshToken = data.refreshToken == null ? "" : data.refreshToken;
+            coinBalance = Math.max(0, data.coinBalance);
         } catch (Exception e) {
             System.err.println("[AKATSUKI CLIENT] Não foi possível ler a configuração: " + e.getMessage());
         }
@@ -65,6 +73,10 @@ public final class ModConfig {
             data.noticesAccepted = noticesAccepted;
             data.headCosmetic = validHead(headCosmetic);
             data.shoulderCosmetic = validShoulder(shoulderCosmetic);
+            data.accountUsername = accountUsername;
+            data.accessToken = accessToken;
+            data.refreshToken = refreshToken;
+            data.coinBalance = coinBalance;
 
             try (Writer writer = Files.newBufferedWriter(temp)) {
                 GSON.toJson(data, writer);
@@ -76,7 +88,7 @@ public final class ModConfig {
                 Files.move(temp, FILE, StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (Exception e) {
-            System.err.println("[Towerdemon] Não foi possível salvar a configuração: " + e.getMessage());
+            System.err.println("[AKATSUKI CLIENT] Não foi possível salvar a configuração: " + e.getMessage());
         } finally {
             if (temp != null) {
                 try { Files.deleteIfExists(temp); } catch (Exception ignored) {}
