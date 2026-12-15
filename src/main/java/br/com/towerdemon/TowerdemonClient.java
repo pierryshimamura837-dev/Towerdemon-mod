@@ -25,6 +25,7 @@ public final class TowerdemonClient implements ClientModInitializer {
     private static final Map<Integer, Integer> PENDING = new HashMap<>();
     private static final Map<Integer, Integer> PREVIOUS = new HashMap<>();
     private static final Map<Integer, Integer> RETURN_TICKS = new HashMap<>();
+    private static int heartbeatTicks = 0;
 
     @Override public void onInitializeClient() {
         ModConfig.load();
@@ -45,6 +46,21 @@ public final class TowerdemonClient implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.player != null && client.isWindowActive() && AkatsukiApi.signedIn()) {
+                heartbeatTicks++;
+                if (heartbeatTicks >= 1200) {
+                    heartbeatTicks = 0;
+                    AkatsukiApi.api("playtime_heartbeat", result -> {
+                        if (result.has("balance")) {
+                            ModConfig.coinBalance = result.get("balance").getAsLong();
+                            ModConfig.save();
+                        }
+                    });
+                }
+            } else {
+                heartbeatTicks = 0;
+            }
+
             while (openMenu.consumeClick()) {
                 if (client.screen == null) client.setScreen(new TowerdemonScreen());
             }
