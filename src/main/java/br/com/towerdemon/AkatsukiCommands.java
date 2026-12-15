@@ -3,7 +3,7 @@ package br.com.towerdemon;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.network.chat.Component;
 
-import static net.minecraft.commands.Commands.literal;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
 /** Client-only informational commands for AKATSUKI CLIENT. */
 public final class AkatsukiCommands {
