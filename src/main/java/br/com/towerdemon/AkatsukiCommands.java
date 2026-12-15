@@ -1,11 +1,16 @@
 package br.com.towerdemon;
 
+import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
+import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 
-/** Client-only informational commands for AKATSUKI CLIENT. */
+/** Client commands. Privileged operations are authorized by Supabase RPCs, never locally. */
 public final class AkatsukiCommands {
     private AkatsukiCommands() {}
 
@@ -14,19 +19,76 @@ public final class AkatsukiCommands {
             dispatcher.register(literal("ak")
                 .then(literal("help").executes(context -> {
                     var source = context.getSource();
-                    source.sendFeedback(Component.literal("§c§lAKATSUKI CLIENT §7- Ajuda"));
-                    source.sendFeedback(Component.literal("§c/ak help §7- mostra esta lista"));
-                    source.sendFeedback(Component.literal("§c/ak cosmeticos §7- mostra os cosméticos locais"));
-                    source.sendFeedback(Component.literal("§7Comandos administrativos exigem autenticação e cargo Owner/Admin."));
+                    source.sendFeedback(Component.literal("§c§lAKATSUKI CLIENT §7- Comandos"));
+                    source.sendFeedback(Component.literal("§c/ak help §7- lista de comandos"));
+                    source.sendFeedback(Component.literal("§c/ak conta §7- abre conta, loja e inventário"));
+                    source.sendFeedback(Component.literal("§c/ak coins set <jogador> <saldo> §7- define moedas (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak coins add <jogador> <quantia> §7- adiciona moedas (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak coins remove <jogador> <quantia> §7- remove moedas (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak ban <jogador> <motivo> §7- bane jogador (Owner/Admin)"));
+                    source.sendFeedback(Component.literal("§c/ak unban <jogador> §7- remove ban (Owner/Admin)"));
                     return 1;
                 }))
-                .then(literal("cosmeticos").executes(context -> {
-                    var source = context.getSource();
-                    source.sendFeedback(Component.literal("§cCabeça: §f" + ModConfig.headCosmetic));
-                    source.sendFeedback(Component.literal("§cOmbro: §f" + ModConfig.shoulderCosmetic));
+                .then(literal("conta").executes(context -> {
+                    Minecraft.getInstance().setScreen(new AkatsukiPortalScreen());
                     return 1;
                 }))
+                .then(literal("coins")
+                    .then(literal("set").then(argument("player", StringArgumentType.word())
+                        .then(argument("balance", LongArgumentType.longArg(0))
+                            .executes(context -> {
+                                JsonObject body = new JsonObject();
+                                body.addProperty("username", StringArgumentType.getString(context, "player"));
+                                body.addProperty("balance", LongArgumentType.getLong(context, "balance"));
+                                admin("coins_set", body, "Saldo atualizado.");
+                                return 1;
+                            }))))
+                    .then(literal("add").then(argument("player", StringArgumentType.word())
+                        .then(argument("amount", LongArgumentType.longArg(1))
+                            .executes(context -> {
+                                JsonObject body = new JsonObject();
+                                body.addProperty("username", StringArgumentType.getString(context, "player"));
+                                body.addProperty("amount", LongArgumentType.getLong(context, "amount"));
+                                admin("coins_add", body, "Moedas adicionadas.");
+                                return 1;
+                            }))))
+                    .then(literal("remove").then(argument("player", StringArgumentType.word())
+                        .then(argument("amount", LongArgumentType.longArg(1))
+                            .executes(context -> {
+                                JsonObject body = new JsonObject();
+                                body.addProperty("username", StringArgumentType.getString(context, "player"));
+                                body.addProperty("amount", LongArgumentType.getLong(context, "amount"));
+                                admin("coins_remove", body, "Moedas removidas.");
+                                return 1;
+                            })))))
+                .then(literal("ban").then(argument("player", StringArgumentType.word())
+                    .then(argument("reason", StringArgumentType.greedyString())
+                        .executes(context -> {
+                            JsonObject body = new JsonObject();
+                            body.addProperty("username", StringArgumentType.getString(context, "player"));
+                            body.addProperty("reason", StringArgumentType.getString(context, "reason"));
+                            admin("ban", body, "Ban aplicado.");
+                            return 1;
+                        }))))
+                .then(literal("unban").then(argument("player", StringArgumentType.word())
+                    .executes(context -> {
+                        JsonObject body = new JsonObject();
+                        body.addProperty("username", StringArgumentType.getString(context, "player"));
+                        admin("unban", body, "Ban removido.");
+                        return 1;
+                    })))
             )
         );
+    }
+
+    private static void admin(String action, JsonObject body, String success) {
+        if (!AkatsukiApi.signedIn()) {
+            Minecraft.getInstance().execute(() -> Minecraft.getInstance().gui.getChat().addMessage(Component.literal("§cEntre na conta AKATSUKI primeiro: /ak conta")));
+            return;
+        }
+        AkatsukiApi.api(action, body, result -> {
+            String message = result.has("error") ? "§c" + result.get("error").getAsString() : "§a" + success;
+            Minecraft.getInstance().gui.getChat().addMessage(Component.literal(message));
+        });
     }
 }
