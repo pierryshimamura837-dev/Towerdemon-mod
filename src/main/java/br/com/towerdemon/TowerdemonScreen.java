@@ -14,7 +14,7 @@ public final class TowerdemonScreen extends Screen {
     private boolean waitingForKey;
     private int selectedIndex = -1;
     private int listPage = 0;
-    private int slot = 1, delay = 0, returnDelay = 1, capturedKey = -1;
+    private int slot = 1, secondSlot = 0, delay = 0, returnDelay = 1, capturedKey = -1;
     private boolean returnPrevious = false;
     private String error = "";
 
@@ -58,14 +58,20 @@ public final class TowerdemonScreen extends Screen {
                 add("Slot −", cx - 105, 103, 75, () -> { slot = Math.max(1, slot - 1); go(Page.EDITOR); });
                 add("Slot " + slot, cx - 25, 103, 50, () -> {});
                 add("Slot +", cx + 30, 103, 75, () -> { slot = Math.min(9, slot + 1); go(Page.EDITOR); });
-                add("Atraso −", cx - 105, 135, 75, () -> { delay = Math.max(0, delay - 1); go(Page.EDITOR); });
-                add("Atraso: " + delay + "s", cx - 25, 135, 90, () -> {});
-                add("Atraso +", cx + 70, 135, 75, () -> { delay = Math.min(30, delay + 1); go(Page.EDITOR); });
-                add("Voltar ao slot anterior: " + (returnPrevious ? "SIM" : "NÃO"), cx - 115, 170, 230, () -> { returnPrevious = !returnPrevious; go(Page.EDITOR); });
+                add("2ª ação: " + (secondSlot == 0 ? "NÃO" : "slot " + secondSlot), cx - 110, 135, 145, () -> { secondSlot = secondSlot == 0 ? 1 : 0; go(Page.EDITOR); });
+                if (secondSlot > 0) {
+                    add("2º slot −", cx + 40, 135, 55, () -> { secondSlot = Math.max(1, secondSlot - 1); go(Page.EDITOR); });
+                    add("2º slot +", cx + 98, 135, 55, () -> { secondSlot = Math.min(9, secondSlot + 1); go(Page.EDITOR); });
+                    add("Atraso −", cx - 105, 166, 75, () -> { delay = Math.max(0, delay - 1); go(Page.EDITOR); });
+                    add("Atraso: " + delay + "s", cx - 25, 166, 90, () -> {});
+                    add("Atraso +", cx + 70, 166, 75, () -> { delay = Math.min(30, delay + 1); go(Page.EDITOR); });
+                }
+                add("Voltar ao slot anterior: " + (returnPrevious ? "SIM" : "NÃO"), cx - 115, secondSlot > 0 ? 200 : 170, 230, () -> { returnPrevious = !returnPrevious; go(Page.EDITOR); });
                 if (returnPrevious) {
-                    add("Retorno −", cx - 105, 202, 75, () -> { returnDelay = Math.max(1, returnDelay - 1); go(Page.EDITOR); });
-                    add("Depois de " + returnDelay + "s", cx - 25, 202, 90, () -> {});
-                    add("Retorno +", cx + 70, 202, 75, () -> { returnDelay = Math.min(30, returnDelay + 1); go(Page.EDITOR); });
+                    int ry = secondSlot > 0 ? 232 : 202;
+                    add("Retorno −", cx - 105, ry, 75, () -> { returnDelay = Math.max(1, returnDelay - 1); go(Page.EDITOR); });
+                    add("Depois de " + returnDelay + "s", cx - 25, ry, 90, () -> {});
+                    add("Retorno +", cx + 70, ry, 75, () -> { returnDelay = Math.min(30, returnDelay + 1); go(Page.EDITOR); });
                 }
                 add("Salvar", cx - 105, height - 42, 100, this::saveEntry);
                 add("Cancelar", cx + 5, height - 42, 100, () -> go(Page.KEYBINDS));
@@ -84,17 +90,17 @@ public final class TowerdemonScreen extends Screen {
     }
 
     private void startNew() {
-        editing = null; capturedKey = -1; slot = 1; delay = 0; returnDelay = 1; returnPrevious = false; go(Page.EDITOR);
+        editing = null; capturedKey = -1; slot = 1; secondSlot = 0; delay = 0; returnDelay = 1; returnPrevious = false; go(Page.EDITOR);
     }
     private void edit(int index) {
-        editing = ModConfig.KEYBINDS.get(index); capturedKey = editing.keyCode; slot = editing.slot;
+        editing = ModConfig.KEYBINDS.get(index); capturedKey = editing.keyCode; slot = editing.slot; secondSlot = editing.secondSlot;
         delay = editing.delaySeconds; returnPrevious = editing.returnToPrevious; returnDelay = Math.max(1, editing.returnDelaySeconds);
         go(Page.EDITOR);
     }
     private void saveEntry() {
         if (capturedKey < 0) { error = "Escolha uma tecla primeiro."; return; }
         if (TowerdemonClient.keyInUse(capturedKey, editing)) { error = "Essa tecla já está configurada."; return; }
-        KeybindEntry value = new KeybindEntry(capturedKey, slot, delay, returnPrevious, returnDelay);
+        KeybindEntry value = new KeybindEntry(capturedKey, slot, secondSlot, delay, returnPrevious, returnDelay);
         if (editing == null) ModConfig.KEYBINDS.add(value);
         else { int index = ModConfig.KEYBINDS.indexOf(editing); if (index >= 0) ModConfig.KEYBINDS.set(index, value); }
         ModConfig.save(); go(Page.KEYBINDS);
@@ -143,7 +149,7 @@ public final class TowerdemonScreen extends Screen {
             }
             case KEYBINDS -> { if (ModConfig.KEYBINDS.isEmpty()) g.drawCenteredString(font, "Nenhuma Keybind criada ainda.", cx, height / 2, 0xFFBBBBBB); }
             case EDITOR -> {
-                g.drawCenteredString(font, "Escolha um slot de 1 a 9 e configure o tempo em segundos.", cx, 88, 0xFFBBBBBB);
+                g.drawCenteredString(font, "A 2ª ação é opcional; o atraso é contado em segundos.", cx, 88, 0xFFBBBBBB);
                 if (error.length() > 0) g.drawCenteredString(font, error, cx, height - 67, 0xFFFF5555);
             }
             case DELETE_CONFIRM -> g.drawCenteredString(font, "Tem certeza que deseja excluir esta Keybind?", cx, height / 2 - 5, 0xFFFFFFFF);
