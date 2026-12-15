@@ -2,9 +2,6 @@ package br.com.towerdemon;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.minecraft.network.chat.Component;
-import static net.minecraft.commands.Commands.literal;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
@@ -31,24 +28,7 @@ public final class TowerdemonClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         ModConfig.load();
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-            dispatcher.register(literal("ak")
-                .then(literal("help").executes(context -> {
-                    var source = context.getSource();
-                    source.sendFeedback(Component.literal("§c§lAKATSUKI CLIENT §7- Ajuda"));
-                    source.sendFeedback(Component.literal("§c/ak help §7- mostra esta lista"));
-                    source.sendFeedback(Component.literal("§c/ak cosmeticos §7- mostra seus cosméticos locais"));
-                    source.sendFeedback(Component.literal("§7Comandos administrativos exigem uma conta autenticada e permissão Owner/Admin."));
-                    return 1;
-                }))
-                .then(literal("cosmeticos").executes(context -> {
-                    var source = context.getSource();
-                    source.sendFeedback(Component.literal("§cCosmético de cabeça: §f" + ModConfig.headCosmetic));
-                    source.sendFeedback(Component.literal("§cCosmético de ombro: §f" + ModConfig.shoulderCosmetic));
-                    return 1;
-                }))
-            )
-        );
+        AkatsukiCommands.register();
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
             if (entityRenderer instanceof AvatarRenderer<?> avatar) {
                 @SuppressWarnings("unchecked")
