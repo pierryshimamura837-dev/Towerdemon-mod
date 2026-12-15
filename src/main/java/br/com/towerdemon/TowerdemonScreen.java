@@ -228,6 +228,10 @@ public final class TowerdemonScreen extends Screen {
                     "/ak coins set <jogador> <saldo> - Owner",
                     "/ak coins add <jogador> <quantia> - Owner",
                     "/ak coins remove <jogador> <quantia> - Owner",
+                    "/ak role set <jogador> <cargo> - Owner",
+                    "/ak role remove <jogador> - Owner",
+                    "/ak tag set <jogador> <tag> <cor> - Owner",
+                    "/ak tag remove <jogador> <tag> - Owner",
                     "/ak ban <jogador> <motivo> - Owner",
                     "/ak unban <jogador> - Owner",
                     "As permissões são verificadas no Supabase."
