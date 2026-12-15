@@ -4,8 +4,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 import java.util.HashMap;
 import java.util.Map;
@@ -30,15 +28,35 @@ public final class TowerdemonClient implements ClientModInitializer {
                 if (down && !wasDown) {
                     PREVIOUS.put(entry, client.player.getInventory().getSelectedSlot());
                     client.player.getInventory().setSelectedSlot(Math.max(0, Math.min(8, entry.slot - 1)));
-                    if (entry.returnToPrevious) RETURN_TICKS.put(entry, Math.max(1, entry.returnDelaySeconds * 20));
+                    if (entry.secondSlot > 0) {
+                        int wait = Math.max(0, entry.delaySeconds * 20);
+                        if (wait == 0) runSecond(client, entry);
+                        else PENDING.put(entry, wait);
+                    } else startReturn(entry);
+                }
+                Integer pending = PENDING.get(entry);
+                if (pending != null) {
+                    if (pending <= 1) { PENDING.remove(entry); runSecond(client, entry); }
+                    else PENDING.put(entry, pending - 1);
                 }
                 Integer remaining = RETURN_TICKS.get(entry);
                 if (remaining != null) {
-                    if (remaining <= 1) { Integer old = PREVIOUS.remove(entry); if (old != null) client.player.getInventory().setSelectedSlot(old); RETURN_TICKS.remove(entry); }
-                    else RETURN_TICKS.put(entry, remaining - 1);
+                    if (remaining <= 1) {
+                        Integer old = PREVIOUS.remove(entry);
+                        if (old != null) client.player.getInventory().setSelectedSlot(old);
+                        RETURN_TICKS.remove(entry);
+                    } else RETURN_TICKS.put(entry, remaining - 1);
                 }
             }
         });
+    }
+    private static void runSecond(net.minecraft.client.Minecraft client, KeybindEntry entry) {
+        if (client.player != null && entry.secondSlot > 0)
+            client.player.getInventory().setSelectedSlot(Math.max(0, Math.min(8, entry.secondSlot - 1)));
+        startReturn(entry);
+    }
+    private static void startReturn(KeybindEntry entry) {
+        if (entry.returnToPrevious) RETURN_TICKS.put(entry, Math.max(1, entry.returnDelaySeconds * 20));
     }
     public static boolean keyInUse(int keyCode, KeybindEntry except) {
         return ModConfig.KEYBINDS.stream().anyMatch(e -> e != except && e.keyCode == keyCode);
