@@ -1,4 +1,4 @@
-name: Build Towerdemon mod
+name: Build AKATSUKI CLIENT
 
 on:
   push:
@@ -19,11 +19,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Set Gradle runtime to Java 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '25'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -33,7 +28,7 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Towerdemon-mod-1.21.11
-          path: build/libs/towerdemon-keybinds-advanceds-1.0.0.jar
+          name: AKATSUKI-CLIENT-1.21.11
+          path: build/libs/akatsuki-client-0.1.0.jar
           if-no-files-found: error
           retention-days: 30
