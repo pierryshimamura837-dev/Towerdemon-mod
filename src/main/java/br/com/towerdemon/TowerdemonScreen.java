@@ -89,8 +89,44 @@ public final class TowerdemonScreen extends Screen {
                 add("Regras  ▤", cx - 100, height / 2 - 5, 200, () -> go(Page.RULES));
                 add("Voltar", cx - 100, height / 2 + 45, 200, () -> go(Page.HOME));
             }
-            case TERMS, RULES, COSMETICS -> add("Fechar", cx - 55, height - 35, 110, () -> go(page == Page.COSMETICS ? Page.HOME : Page.CONFIG));
+            case COSMETICS -> {
+                add("Cabeça: " + headLabel(), cx - 130, height / 2 - 30, 260, () -> { cycleHead(); ModConfig.save(); go(Page.COSMETICS); });
+                add("Ombro direito: " + shoulderLabel(), cx - 130, height / 2 + 2, 260, () -> { cycleShoulder(); ModConfig.save(); go(Page.COSMETICS); });
+                add("Voltar", cx - 55, height - 35, 110, () -> go(Page.HOME));
+            }
+            case TERMS, RULES -> add("Fechar", cx - 55, height - 35, 110, () -> go(Page.CONFIG));
         }
+    }
+
+    private static String headLabel() {
+        return switch (ModConfig.headCosmetic) {
+            case "CROWN" -> "Coroa 3D";
+            case "SANTA" -> "Gorro 3D";
+            case "HORNS" -> "Chifres 3D";
+            default -> "Desativado";
+        };
+    }
+    private static String shoulderLabel() {
+        return switch (ModConfig.shoulderCosmetic) {
+            case "DOG" -> "Cachorrinho 3D";
+            case "DRAGON" -> "Dragão 3D";
+            default -> "Desativado";
+        };
+    }
+    private static void cycleHead() {
+        ModConfig.headCosmetic = switch (ModConfig.headCosmetic) {
+            case "NONE" -> "CROWN";
+            case "CROWN" -> "SANTA";
+            case "SANTA" -> "HORNS";
+            default -> "NONE";
+        };
+    }
+    private static void cycleShoulder() {
+        ModConfig.shoulderCosmetic = switch (ModConfig.shoulderCosmetic) {
+            case "NONE" -> "DOG";
+            case "DOG" -> "DRAGON";
+            default -> "NONE";
+        };
     }
 
     private void startNew() {
@@ -177,10 +213,9 @@ public final class TowerdemonScreen extends Screen {
                 for (int i=0;i<lines.length;i++) g.drawCenteredString(font, lines[i], cx, 85+i*19, 0xFFDDDDDD);
             }
             case COSMETICS -> {
-                g.drawCenteredString(font, "Cosméticos locais: coroa, gorro, chifres,", cx, height/2-30, 0xFFFFFFFF);
-                g.drawCenteredString(font, "mascotes no ombro e visual personalizado do escudo.", cx, height/2-12, 0xFFFFFFFF);
-                g.drawCenteredString(font, "A renderização 3D e suporte a imagens/GIF ainda", cx, height/2+12, 0xFFFF6670);
-                g.drawCenteredString(font, "não estão implementados nesta compilação.", cx, height/2+28, 0xFFFF6670);
+                g.drawCenteredString(font, "Escolha seus acessórios 3D locais.", cx, height / 2 - 58, 0xFFDDDDDD);
+                g.drawCenteredString(font, "Somente você vê os acessórios do seu personagem.", cx, height / 2 + 34, 0xFFAAAAAA);
+                g.drawCenteredString(font, "As escolhas ficam salvas nas configurações.", cx, height / 2 + 48, 0xFFAAAAAA);
             }
             default -> {}
         }
