@@ -33,7 +33,7 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Towerdemon-keybinds-advanceds-1.21.11
-          path: build/libs/*remapped*.jar
+          name: Towerdemon-mod-1.21.11
+          path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
