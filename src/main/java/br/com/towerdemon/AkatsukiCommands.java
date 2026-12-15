@@ -25,7 +25,11 @@ public final class AkatsukiCommands {
                     source.sendFeedback(Component.literal("§c/ak coins set <jogador> <saldo> §7- define moedas (Owner)"));
                     source.sendFeedback(Component.literal("§c/ak coins add <jogador> <quantia> §7- adiciona moedas (Owner)"));
                     source.sendFeedback(Component.literal("§c/ak coins remove <jogador> <quantia> §7- remove moedas (Owner)"));
-                    source.sendFeedback(Component.literal("§c/ak ban <jogador> <motivo> §7- bane jogador (Owner/Admin)"));
+                    source.sendFeedback(Component.literal("§c/ak role set <jogador> <cargo> §7- define cargo (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak role remove <jogador> §7- remove cargo (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak tag set <jogador> <tag> <cor> §7- define tag (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak tag remove <jogador> <tag> §7- remove tag (Owner)"));
+                    source.sendFeedback(Component.literal("§c/ak ban <jogador> <motivo> §7- bane jogador (Owner)"));
                     source.sendFeedback(Component.literal("§c/ak unban <jogador> §7- remove ban (Owner)"));
                     return 1;
                 }))
