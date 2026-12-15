@@ -20,7 +20,7 @@ public final class TowerdemonClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) if (client.screen == null) client.setScreen(new TowerdemonScreen());
             if (client.player == null || client.screen != null) return;
-            long window = client.getWindow().getWindow();
+            long window = client.getWindow().getHandle();
             for (KeybindEntry entry : ModConfig.KEYBINDS) {
                 boolean down = entry.keyCode > 0 && GLFW.glfwGetKey(window, entry.keyCode) == GLFW.GLFW_PRESS;
                 boolean wasDown = DOWN.getOrDefault(entry, false);
