@@ -29,6 +29,12 @@ public final class TowerdemonClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         ModConfig.load();
+        if (AkatsukiApi.signedIn()) {
+            AkatsukiApi.api("me", result -> {
+                if (result.has("equipped") && result.get("equipped").isJsonArray()) AkatsukiCosmetics.sync(result.getAsJsonArray("equipped"));
+                if (result.has("balance")) { ModConfig.coinBalance = result.get("balance").getAsLong(); ModConfig.save(); }
+            });
+        }
         AkatsukiCommands.register();
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
             if (entityRenderer instanceof AvatarRenderer<?> avatar) {
