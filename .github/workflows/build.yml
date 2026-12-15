@@ -14,16 +14,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Java 21
+      - name: Install Java 21 toolchain
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+      - name: Set Gradle runtime to Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.8.0'
-      - name: Build mod
+      - name: Build mod (bytecode target Java 21)
         run: gradle --no-daemon build
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
