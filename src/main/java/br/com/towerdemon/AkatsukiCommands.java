@@ -26,7 +26,7 @@ public final class AkatsukiCommands {
                     source.sendFeedback(Component.literal("§c/ak coins add <jogador> <quantia> §7- adiciona moedas (Owner)"));
                     source.sendFeedback(Component.literal("§c/ak coins remove <jogador> <quantia> §7- remove moedas (Owner)"));
                     source.sendFeedback(Component.literal("§c/ak ban <jogador> <motivo> §7- bane jogador (Owner/Admin)"));
-                    source.sendFeedback(Component.literal("§c/ak unban <jogador> §7- remove ban (Owner/Admin)"));
+                    source.sendFeedback(Component.literal("§c/ak unban <jogador> §7- remove ban (Owner)"));
                     return 1;
                 }))
                 .then(literal("conta").executes(context -> {
