@@ -44,8 +44,9 @@ public final class TowerdemonScreen extends Screen {
                 add("Cosméticos locais", cx - 100, height / 2 - 10, 200, () -> go(Page.COSMETICS));
                 add("Conta / Loja AKTSK", cx - 100, height / 2 + 20, 200, () -> minecraft.setScreen(new AkatsukiPortalScreen()));
                 add("Comandos", cx - 100, height / 2 + 50, 200, () -> go(Page.COMMANDS));
-                add("Configurações", cx - 100, height / 2 + 80, 200, () -> go(Page.CONFIG));
-                add("Fechar", cx - 100, height / 2 + 110, 200, this::onClose);
+                add("Escudo GIF", cx - 100, height / 2 + 80, 200, () -> minecraft.setScreen(new AkatsukiShieldScreen()));
+                add("Configurações", cx - 100, height / 2 + 110, 200, () -> go(Page.CONFIG));
+                add("Fechar", cx - 100, height / 2 + 140, 200, this::onClose);
             }
             case KEYBINDS -> {
                 add("＋ Criar Keybind", cx - 100, 42, 200, () -> startNew());
