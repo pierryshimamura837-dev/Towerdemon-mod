@@ -29,6 +29,13 @@ public final class TowerdemonScreen extends Screen {
     }
     @Override protected void init() {
         int cx = width / 2;
+        add("X", cx + 145, 25, 22, () -> {
+            if (page == Page.HOME || page == Page.WELCOME || page == Page.UPDATE_NOTICE) onClose();
+            else if (page == Page.TERMS || page == Page.RULES) go(Page.CONFIG);
+            else if (page == Page.COSMETICS || page == Page.CONFIG) go(Page.HOME);
+            else if (page == Page.EDITOR || page == Page.DELETE_CONFIRM) go(Page.KEYBINDS);
+            else go(Page.HOME);
+        });
         switch (page) {
             case WELCOME -> add("Concordar", cx - 70, height / 2 + 42, 140, () -> go(Page.UPDATE_NOTICE));
             case UPDATE_NOTICE -> add("ok obrigada:D", cx - 75, height / 2 + 55, 150, () -> { ModConfig.noticesAccepted = true; ModConfig.save(); go(Page.HOME); });
