@@ -17,9 +17,13 @@ public final class TowerdemonScreen extends Screen {
     private int slot = 1, secondSlot = 0, delay = 0, returnDelay = 1, capturedKey = -1;
     private boolean returnPrevious = false;
     private String error = "";
+    private final Screen returnScreen;
 
-    public TowerdemonScreen() {
+    public TowerdemonScreen() { this(null); }
+
+    public TowerdemonScreen(Screen returnScreen) {
         super(Component.literal("AKATSUKI CLIENT"));
+        this.returnScreen = returnScreen;
         page = ModConfig.noticesAccepted ? Page.HOME : Page.WELCOME;
     }
 
@@ -160,7 +164,7 @@ public final class TowerdemonScreen extends Screen {
         return super.keyPressed(event);
     }
 
-    @Override public void onClose() { ModConfig.save(); minecraft.setScreen(null); }
+    @Override public void onClose() { ModConfig.save(); minecraft.setScreen(returnScreen); }
 
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         renderBackground(g, mouseX, mouseY, delta);
