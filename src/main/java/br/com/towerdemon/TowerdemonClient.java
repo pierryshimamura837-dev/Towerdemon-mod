@@ -3,8 +3,14 @@ package br.com.towerdemon;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.entity.layers.RenderLayerParent;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import org.lwjgl.glfw.GLFW;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -14,8 +20,17 @@ public final class TowerdemonClient implements ClientModInitializer {
     private static final Map<KeybindEntry, Integer> PENDING = new HashMap<>();
     private static final Map<KeybindEntry, Integer> PREVIOUS = new HashMap<>();
     private static final Map<KeybindEntry, Integer> RETURN_TICKS = new HashMap<>();
+
     @Override public void onInitializeClient() {
         ModConfig.load();
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
+            if (entityRenderer instanceof AvatarRenderer<?> avatar) {
+                @SuppressWarnings("unchecked")
+                RenderLayerParent<AvatarRenderState, PlayerModel> parent =
+                        (RenderLayerParent<AvatarRenderState, PlayerModel>) avatar;
+                helper.register(new TowerdemonCosmeticLayer(parent));
+            }
+        });
         openMenu = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.towerdemon.open_menu", GLFW.GLFW_KEY_M, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) if (client.screen == null) client.setScreen(new TowerdemonScreen());
