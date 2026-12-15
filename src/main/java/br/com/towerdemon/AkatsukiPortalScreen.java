@@ -89,7 +89,8 @@ public final class AkatsukiPortalScreen extends Screen {
                         if (!item.has("code")) continue;
                         String code = item.get("code").getAsString();
                         String name = item.has("name") ? item.get("name").getAsString() : code;
-                        button("Equipar • " + name, cx - 135, 76 + i * 27, 270, () -> equip(code));
+                        button("Equipar • " + name, cx - 145, 76 + i * 27, 140, () -> equip(code, true));
+                        button("Remover", cx + 5, 76 + i * 27, 140, () -> equip(code, false));
                     }
                     button("Atualizar", cx - 105, height - 38, 100, this::loadInventory);
                     button("Voltar", cx + 5, height - 38, 100, () -> show(Page.HOME));
@@ -174,22 +175,15 @@ public final class AkatsukiPortalScreen extends Screen {
         });
     }
 
-    private void equip(String code) {
+    private void equip(String code, boolean enabled) {
         JsonObject body = new JsonObject();
         body.addProperty("code", code);
-        body.addProperty("equipped", true);
+        body.addProperty("equipped", enabled);
         AkatsukiApi.api("equip_cosmetic", body, result -> {
-            status = result.has("error") ? result.get("error").getAsString() : "Cosmético equipado.";
-            switch (code) {
-                case "crown_gold" -> ModConfig.headCosmetic = "CROWN";
-                case "hat_santa" -> ModConfig.headCosmetic = "SANTA";
-                case "horns_dark" -> ModConfig.headCosmetic = "HORNS";
-                case "pet_dog" -> ModConfig.shoulderCosmetic = "DOG";
-                case "pet_dragon" -> ModConfig.shoulderCosmetic = "DRAGON";
-            }
+            status = result.has("error") ? result.get("error").getAsString() : (enabled ? "Cosmético equipado." : "Cosmético removido.");
+            if (!result.has("error")) AkatsukiCosmetics.apply(code, enabled);
             ModConfig.save();
-            clearWidgets();
-            init();
+            loadInventory();
         });
     }
 
