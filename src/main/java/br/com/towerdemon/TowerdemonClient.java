@@ -36,6 +36,7 @@ public final class TowerdemonClient implements ClientModInitializer {
             });
         }
         AkatsukiCommands.register();
+        AkatsukiClientIntegration.register();
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, helper, context) -> {
             if (entityRenderer instanceof AvatarRenderer<?> avatar) {
                 @SuppressWarnings("unchecked")
@@ -68,7 +69,7 @@ public final class TowerdemonClient implements ClientModInitializer {
             }
 
             while (openMenu.consumeClick()) {
-                if (client.screen == null) client.setScreen(new TowerdemonScreen());
+                if (AkatsukiClientIntegration.canOverlay(client.screen)) client.setScreen(new TowerdemonScreen(client.screen));
             }
 
             if (client.player == null || client.screen != null || !client.isWindowActive()) {
