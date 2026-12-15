@@ -6,7 +6,6 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.Blocks;
@@ -43,7 +42,6 @@ public final class TowerdemonCosmeticLayer extends RenderLayer<AvatarRenderState
         if (!"NONE".equals(shoulder)) {
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
-            // The avatar's right shoulder, slightly above and behind the arm.
             pose.translate(-0.34, -0.30, 0.02);
             pose.scale(0.16f, 0.16f, 0.16f);
             if ("DOG".equals(shoulder)) renderDog(pose, queue, light);
@@ -70,7 +68,7 @@ public final class TowerdemonCosmeticLayer extends RenderLayer<AvatarRenderState
             block(pose, queue, light, gold, Math.cos(a) * 1.65, 0.0, Math.sin(a) * 1.65);
             if (i % 2 == 0) block(pose, queue, light, gold, Math.cos(a) * 1.65, -0.85, Math.sin(a) * 1.65);
         }
-        block(pose, queue, light, Blocks.GOLD_BLOCK.defaultBlockState(), 0, -0.55, 0);
+        block(pose, queue, light, gold, 0, -0.55, 0);
     }
 
     private static void renderSantaHat(PoseStack pose, SubmitNodeCollector queue, int light) {
@@ -92,7 +90,7 @@ public final class TowerdemonCosmeticLayer extends RenderLayer<AvatarRenderState
 
     private static void renderDog(PoseStack pose, SubmitNodeCollector queue, int light) {
         var brown = Blocks.BROWN_WOOL.defaultBlockState();
-        var tan = Blocks.TAN_TERRACOTTA.defaultBlockState();
+        var tan = Blocks.ORANGE_TERRACOTTA.defaultBlockState();
         var dark = Blocks.BLACK_WOOL.defaultBlockState();
         block(pose, queue, light, brown, 0, 0, 0);
         block(pose, queue, light, tan, 0, -0.75, -0.35);
