@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.InputConstants;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -35,9 +36,8 @@ public final class TowerdemonClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) if (client.screen == null) client.setScreen(new TowerdemonScreen());
             if (client.player == null || client.screen != null) return;
-            long window = client.getWindow().getHandle();
             for (KeybindEntry entry : ModConfig.KEYBINDS) {
-                boolean down = entry.keyCode > 0 && GLFW.glfwGetKey(window, entry.keyCode) == GLFW.GLFW_PRESS;
+                boolean down = entry.keyCode > 0 && InputConstants.isKeyDown(client.getWindow(), entry.keyCode);
                 boolean wasDown = DOWN.getOrDefault(entry, false);
                 DOWN.put(entry, down);
                 if (down && !wasDown) {
