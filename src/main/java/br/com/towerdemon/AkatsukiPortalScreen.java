@@ -126,6 +126,7 @@ public final class AkatsukiPortalScreen extends Screen {
             if (result.has("error")) status = result.get("error").getAsString();
             else {
                 if (result.has("balance")) ModConfig.coinBalance = result.get("balance").getAsLong();
+                if (result.has("equipped") && result.get("equipped").isJsonArray()) AkatsukiCosmetics.sync(result.getAsJsonArray("equipped"));
                 if (result.has("profile") && result.get("profile").isJsonObject()) {
                     JsonObject profile = result.getAsJsonObject("profile");
                     if (profile.has("username")) ModConfig.accountUsername = profile.get("username").getAsString();
@@ -154,6 +155,7 @@ public final class AkatsukiPortalScreen extends Screen {
         AkatsukiApi.api("buy_cosmetic", body, result -> {
             status = result.has("error") ? result.get("error").getAsString() : "Compra concluída.";
             if (result.has("balance")) ModConfig.coinBalance = result.get("balance").getAsLong();
+            if (result.has("equipped") && result.get("equipped").isJsonArray()) AkatsukiCosmetics.sync(result.getAsJsonArray("equipped"));
             ModConfig.save();
             loadInventory();
         });
