@@ -40,10 +40,11 @@ public final class TowerdemonScreen extends Screen {
             case WELCOME -> add("Concordar", cx - 70, height / 2 + 42, 140, () -> go(Page.UPDATE_NOTICE));
             case UPDATE_NOTICE -> add("ok obrigada:D", cx - 75, height / 2 + 55, 150, () -> { ModConfig.noticesAccepted = true; ModConfig.save(); go(Page.HOME); });
             case HOME -> {
-                add("Keybind", cx - 100, height / 2 - 25, 200, () -> go(Page.KEYBINDS));
-                add("Cosméticos", cx - 100, height / 2 + 2, 200, () -> go(Page.COSMETICS));
-                add("Config", cx - 100, height / 2 + 29, 200, () -> go(Page.CONFIG));
-                add("Fechar", cx - 100, height / 2 + 65, 200, this::onClose);
+                add("Keybinds", cx - 100, height / 2 - 40, 200, () -> go(Page.KEYBINDS));
+                add("Cosméticos locais", cx - 100, height / 2 - 10, 200, () -> go(Page.COSMETICS));
+                add("Conta / Loja AKTSK", cx - 100, height / 2 + 20, 200, () -> minecraft.setScreen(new AkatsukiPortalScreen()));
+                add("Configurações", cx - 100, height / 2 + 50, 200, () -> go(Page.CONFIG));
+                add("Fechar", cx - 100, height / 2 + 80, 200, this::onClose);
             }
             case KEYBINDS -> {
                 add("＋ Criar Keybind", cx - 100, 42, 200, () -> startNew());
