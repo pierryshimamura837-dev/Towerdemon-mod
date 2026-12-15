@@ -115,5 +115,9 @@ public final class ModConfig {
         boolean noticesAccepted;
         String headCosmetic = "NONE";
         String shoulderCosmetic = "NONE";
+        String accountUsername = "";
+        String accessToken = "";
+        String refreshToken = "";
+        long coinBalance = 0;
     }
 }
